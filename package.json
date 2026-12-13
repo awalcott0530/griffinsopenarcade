@@ -1,0 +1,13 @@
+{
+  "name": "griffins-open-arcade",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Griffin's Open Arcade with player progression and trading",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

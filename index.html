@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#090b13" />
+    <meta
+      name="description"
+      content="Discover your next favorite game at Griffin's Open Arcade."
+    />
+    <title>Griffin's Open Arcade — Play something great</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="loading-screen space-loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Traveling to Griffin's Open Arcade">
+      <div class="orbit-nebula" aria-hidden="true"></div>
+      <div class="orbit-stars" aria-hidden="true"></div>
+      <div class="orbit-warp" aria-hidden="true"></div>
+      <div class="orbit-character" aria-hidden="true">
+        <svg viewBox="0 0 240 340" role="presentation">
+          <g class="character-doze">
+            <path d="M88 235 L83 295 Q82 307 92 309 L105 310 Q112 307 109 297 L116 250 L128 250 L135 297 Q133 307 143 309 L156 308 Q165 304 160 295 L151 232Z" fill="#34304f" stroke="#171725" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M86 292 Q96 297 110 294 L108 307 Q101 314 83 309 Q78 304 86 292 M136 294 Q149 297 161 291 L165 304 Q161 313 141 310 Q133 307 136 294" fill="#b9a8ec" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M82 143 Q66 148 63 171 L57 217 Q56 226 64 229 Q72 231 75 222 L88 185 L94 233 Q119 247 151 234 L151 186 L165 221 Q170 230 178 226 Q185 223 181 214 L168 166 Q164 149 146 144Z" fill="#70619b" stroke="#171725" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M62 213 Q67 218 75 218 L72 231 Q68 238 61 235 Q55 232 57 225Z M168 214 Q176 214 181 210 L185 222 Q185 230 178 232 Q171 233 168 226Z" fill="#f3c1b5" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M103 230 L105 251 M138 233 L136 252" fill="none" stroke="#a99ada" stroke-width="4" stroke-linecap="round"/>
+            <path d="M94 174 Q117 185 147 172 L154 234 Q125 248 89 233Z" fill="#8979b4" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M108 184 L125 199 L139 183 M125 199 L125 231" fill="none" stroke="#b7f0db" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M115 121 L115 147 Q121 155 133 146 L134 119Z" fill="#f3c1b5" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M72 85 Q64 40 104 25 Q151 8 177 47 Q192 71 174 124 L164 148 L76 139Z" fill="#544776" stroke="#171725" stroke-width="5" stroke-linejoin="round"/>
+            <ellipse cx="124" cy="85" rx="43" ry="51" fill="#f3c1b5" stroke="#171725" stroke-width="4"/>
+            <path d="M82 89 Q71 48 104 34 Q143 19 166 48 Q175 60 171 78 Q159 70 150 56 Q133 76 95 73 L84 105Z" fill="#74639e" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M95 88 Q102 97 110 88 M136 88 Q144 97 151 87" fill="none" stroke="#493651" stroke-width="4" stroke-linecap="round"/>
+            <path d="M117 105 Q123 109 128 105" fill="none" stroke="#bd777e" stroke-width="3" stroke-linecap="round"/>
+            <path d="M90 105 Q98 111 105 107 M143 107 Q151 111 157 104" fill="none" stroke="#e79698" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+            <path d="M84 67 Q68 53 73 35 Q89 45 94 57 M153 39 Q174 29 184 41 Q169 51 164 59" fill="#8b78b7" stroke="#544776" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M68 79 Q61 102 73 130 M171 78 Q181 102 168 131" fill="none" stroke="#8b78b7" stroke-width="8" stroke-linecap="round"/>
+          </g>
+          <text x="177" y="46" fill="#c6b5ff" font-family="DM Mono, monospace" font-size="24" font-weight="700">Z</text>
+          <text x="195" y="69" fill="#a6f2d1" font-family="DM Mono, monospace" font-size="16">z</text>
+        </svg>
+      </div>
+      <div class="orbit-ship" aria-hidden="true">🚀</div>
+      <div class="orbit-title">
+        <span class="orbit-name">griffin<span>'s</span></span>
+        <span class="orbit-subtitle">OPEN ARCADE</span>
+        <span class="orbit-arrival">YOUR NEXT GAME IS JUST AROUND THE ORBIT</span>
+      </div>
+      <div class="orbit-loading">
+        <button class="orbit-music-toggle" id="loading-music-toggle" type="button" aria-label="Turn loading screen music on" aria-pressed="false">
+          <span aria-hidden="true">♫</span><span id="loading-music-label">Enable travel music</span>
+        </button>
+        <div class="loader-progress" id="orbit-progress" role="progressbar" aria-label="Traveling to Griffin's orbit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <span id="orbit-progress-fill"></span>
+        </div>
+        <div class="orbit-loading-label">
+          <span>TRAVELING TO GRIFFIN'S ORBIT</span>
+          <span id="orbit-remaining">18s</span>
+        </div>
+      </div>
+    </div>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Griffin's Open Arcade home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>griffin<span class="brand-accent">'s</span><br /><strong>OPEN ARCADE</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#games">Games</a>
+        <a class="nav-link" href="#featured">Featured</a>
+        <a class="nav-link" href="#about">About</a>
+      </nav>
+      <a class="header-cta" href="#games">Find a game <span aria-hidden="true">↗</span></a>
+      <button class="music-toggle" id="music-toggle" type="button" aria-label="Turn music on" aria-pressed="false">
+        <span class="music-note" aria-hidden="true">♫</span>
+        <span class="music-label" id="music-label">Music off</span>
+      </button>
+      <a class="music-track-link" href="https://create.roblox.com/store/asset/136962126052891" target="_blank" rel="noopener noreferrer" aria-label="Open Roblox audio asset 136962126052891">
+        <span class="track-desktop-label">Roblox track</span><span aria-hidden="true">↗</span>
+      </a>
+      <button class="account-button" id="open-player-dialog" type="button"><span aria-hidden="true">◎</span> <span id="account-button-label">Player</span></button>
+      <button class="avatar-profile" id="open-avatar-creator" type="button" aria-label="Create your game avatar">
+        <span class="avatar-profile-icon" id="avatar-profile-icon" aria-hidden="true">✦</span>
+        <span class="avatar-profile-name" id="avatar-profile-name">Make avatar</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="hero" id="featured">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="pulse-dot"></span> YOUR NEXT FAVORITE GAME IS HERE</div>
+          <h1>Good games.<br /><span>Good times.</span></h1>
+          <p>A little arcade for your big-game energy. Find something new, jump in, and make yourself at home.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#games">Explore games <span aria-hidden="true">↓</span></a>
+            <button class="button button-quiet" id="play-featured" type="button"><span class="play-icon" aria-hidden="true">▶</span> Play Neon Dash</button>
+          </div>
+          <div class="hero-meta"><span>✦</span> Pick up and play <span class="meta-divider">/</span> No downloads needed</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a neon spaceship flying through space">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="planet"></div>
+          <div class="hero-spark spark-one">✦</div>
+          <div class="hero-spark spark-two">+</div>
+          <div class="hero-spark spark-three">✧</div>
+          <div class="ship-wrap"><span class="ship-flame"></span><span class="ship">➤</span></div>
+          <div class="art-caption"><span class="caption-line"></span><span>THE ARCADE IS OPEN</span></div>
+          <div class="art-label">01 / 08</div>
+        </div>
+      </section>
+
+      <section class="stats-bar" aria-label="Arcade highlights">
+        <div><span class="stat-number" id="games-total">08</span><span class="stat-label">GAMES TO EXPLORE</span></div>
+        <div><span class="stat-number">∞</span><span class="stat-label">WAYS TO HAVE FUN</span></div>
+        <div><span class="stat-number">0</span><span class="stat-label">DOWNLOADS REQUIRED</span></div>
+        <div class="stats-note"><span class="pulse-dot"></span> PLAY A LITTLE. STAY A WHILE.</div>
+      </section>
+
+      <section class="games-section" id="games">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow section-eyebrow">THE GOOD STUFF</div>
+            <h2>Find your <span>game.</span></h2>
+          </div>
+          <label class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input id="game-search" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games" />
+            <kbd>/</kbd>
+          </label>
+        </div>
+        <div class="filter-row" role="group" aria-label="Filter games by category">
+          <button class="filter-chip selected" type="button" data-filter="All">All games <span id="all-games-count">08</span></button>
+          <button class="filter-chip" type="button" data-filter="Arcade">Arcade</button>
+          <button class="filter-chip" type="button" data-filter="Puzzle">Puzzle</button>
+          <button class="filter-chip" type="button" data-filter="Adventure">Adventure</button>
+          <button class="filter-chip" type="button" data-filter="Strategy">Strategy</button>
+          <button class="filter-chip" type="button" data-filter="Community">Community</button>
+        </div>
+        <form class="add-game-form" id="add-game-form">
+          <div class="add-game-copy">
+            <span class="add-game-icon" aria-hidden="true">↗</span>
+            <div><h3>Bring your own game</h3><p>Sign in to save games to your account. Guest games stay in this browser; level 2 unlocks your first account slot.</p></div>
+          </div>
+          <div class="add-game-fields">
+            <label class="sr-only" for="new-game-title">Game name</label>
+            <input id="new-game-title" name="title" type="text" maxlength="60" placeholder="Game name" required />
+            <label class="sr-only" for="new-game-url">Game URL</label>
+            <input id="new-game-url" name="url" type="url" placeholder="https://example.com/game" required />
+            <button class="button button-primary" type="submit">Add game <span aria-hidden="true">+</span></button>
+          </div>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite">Use an HTTPS game page. If it cannot be embedded, you can still open it in a new tab.</p>
+        </form>
+        <div class="games-grid" id="games-grid"></div>
+        <p class="empty-state" id="empty-state" hidden>No games found. Try another search or category.</p>
+        <div class="catalog-footer"><span>SHOWING <strong id="game-count">08</strong> GAMES</span><span>MORE GOOD STUFF, COMING SOON <span class="footer-star">✦</span></span></div>
+      </section>
+
+      <section class="bottom-banner" id="about">
+        <div class="banner-star" aria-hidden="true">✦</div>
+        <div><div class="eyebrow">A PLACE TO PLAY</div><h2>Press start on <span>something fun.</span></h2></div>
+        <a class="button button-primary" href="#games">Browse the arcade <span aria-hidden="true">↗</span></a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="footer-brand" href="#">G<span>.</span> OPEN ARCADE</a>
+      <span>MADE FOR THE LOVE OF PLAY <span class="footer-star">✦</span></span>
+      <span>© 2025 GRIFFIN'S OPEN ARCADE</span>
+    </footer>
+
+    <dialog class="game-dialog" id="game-dialog" aria-labelledby="dialog-title">
+      <div class="dialog-top">
+        <div class="dialog-brand"><span class="brand-mark small">G</span> GRIFFIN'S OPEN ARCADE</div>
+        <button class="dialog-close" id="close-game" type="button" aria-label="Close game">×</button>
+      </div>
+      <div class="dialog-content">
+        <div class="eyebrow">FEATURED GAME <span class="pulse-dot"></span></div>
+        <h2 id="dialog-title">Neon Dash</h2>
+        <p class="dialog-help" id="dialog-help">Dodge the incoming asteroids and see how long you can last. Use <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move.</p>
+        <div class="game-stage" id="game-stage">
+          <canvas id="game-canvas" width="720" height="360" aria-label="Neon Dash game area"></canvas>
+          <div class="game-overlay" id="game-overlay">
+            <span class="overlay-icon">✦</span>
+            <h3>Ready when you are.</h3>
+            <button class="button button-primary" id="start-game" type="button">Start game <span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+        <div class="external-game-stage" id="external-game-stage" hidden>
+          <iframe id="external-game-frame" title="External web game" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer" loading="eager"></iframe>
+        </div>
+        <a class="external-game-fallback" id="external-game-fallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Having trouble loading? Open this game in a new tab ↗</a>
+        <div class="game-status"><span>TIME <strong id="game-score">00</strong></span><span id="game-message">DODGE. SURVIVE. REPEAT.</span></div>
+      </div>
+    </dialog>
+
+    <dialog class="survey-dialog" id="preference-survey" aria-labelledby="survey-title">
+      <div class="dialog-top">
+        <div class="dialog-brand"><span class="brand-mark small">G</span> GRIFFIN'S OPEN ARCADE</div>
+        <button class="dialog-close" id="close-survey" type="button" aria-label="Close survey">×</button>
+      </div>
+      <div class="survey-content">
+        <span class="survey-face" aria-hidden="true">:D</span>
+        <div class="eyebrow">PLAYER PROFILE SURVEY</div>
+        <h2 id="survey-title">What type of games do you like?</h2>
+        <p class="survey-description">Choose your favorite genres and answer five quick questions. Your answers stay in this browser.</p>
+        <form id="survey-form">
+          <div class="survey-options">
+            <label><input type="checkbox" name="game-type" value="Arcade" /><span>Arcade</span></label>
+            <label><input type="checkbox" name="game-type" value="Puzzle" /><span>Puzzle</span></label>
+            <label><input type="checkbox" name="game-type" value="Adventure" /><span>Adventure</span></label>
+            <label><input type="checkbox" name="game-type" value="Strategy" /><span>Strategy</span></label>
+            <label><input type="checkbox" name="game-type" value="Cozy" /><span>Cozy</span></label>
+            <label><input type="checkbox" name="game-type" value="Multiplayer" /><span>Multiplayer</span></label>
+          </div>
+          <div class="survey-extra-questions">
+            <fieldset class="survey-question">
+              <legend>1. What kind of game mood do you like?</legend>
+              <div class="survey-answer-options">
+                <label><input type="radio" name="survey-mood" value="Relaxing" /><span>Relaxing</span></label>
+                <label><input type="radio" name="survey-mood" value="Competitive" /><span>Competitive</span></label>
+                <label><input type="radio" name="survey-mood" value="Story-rich" /><span>Story-rich</span></label>
+                <label><input type="radio" name="survey-mood" value="Fast-paced" /><span>Fast-paced</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="survey-question">
+              <legend>2. How do you like to play?</legend>
+              <div class="survey-answer-options">
+                <label><input type="radio" name="survey-play-style" value="Solo" /><span>Solo</span></label>
+                <label><input type="radio" name="survey-play-style" value="Co-op" /><span>Co-op</span></label>
+                <label><input type="radio" name="survey-play-style" value="Versus" /><span>Versus</span></label>
+                <label><input type="radio" name="survey-play-style" value="Either" /><span>Either</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="survey-question">
+              <legend>3. How long do you like to play?</legend>
+              <div class="survey-answer-options">
+                <label><input type="radio" name="survey-session-length" value="Under 10 minutes" /><span>Under 10 min</span></label>
+                <label><input type="radio" name="survey-session-length" value="10–30 minutes" /><span>10–30 min</span></label>
+                <label><input type="radio" name="survey-session-length" value="Over 30 minutes" /><span>30+ min</span></label>
+                <label><input type="radio" name="survey-session-length" value="It depends" /><span>It depends</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="survey-question">
+              <legend>4. Which world sounds fun to explore?</legend>
+              <div class="survey-answer-options">
+                <label><input type="radio" name="survey-world" value="Space" /><span>Space</span></label>
+                <label><input type="radio" name="survey-world" value="Fantasy" /><span>Fantasy</span></label>
+                <label><input type="radio" name="survey-world" value="Modern" /><span>Modern</span></label>
+                <label><input type="radio" name="survey-world" value="Spooky" /><span>Spooky</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="survey-question">
+              <legend>5. What do you enjoy most in a game?</legend>
+              <div class="survey-answer-options">
+                <label><input type="radio" name="survey-priority" value="Exploring" /><span>Exploring</span></label>
+                <label><input type="radio" name="survey-priority" value="Solving puzzles" /><span>Solving puzzles</span></label>
+                <label><input type="radio" name="survey-priority" value="Challenges" /><span>Challenges</span></label>
+                <label><input type="radio" name="survey-priority" value="Creating" /><span>Creating</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <p class="survey-feedback" id="survey-feedback" role="status" aria-live="polite"></p>
+          <div class="survey-actions">
+            <button class="button button-primary" type="submit">Save my picks <span aria-hidden="true">→</span></button>
+            <button class="button button-quiet" id="skip-survey" type="button">Maybe later</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="survey-dialog theme-dialog" id="background-picker" aria-labelledby="background-title">
+      <div class="dialog-top">
+        <div class="dialog-brand"><span class="brand-mark small">G</span> GRIFFIN'S OPEN ARCADE</div>
+        <button class="dialog-close" id="close-background-picker" type="button" aria-label="Close appearance picker">×</button>
+      </div>
+      <div class="survey-content">
+        <span class="survey-face" aria-hidden="true">✦</span>
+        <div class="eyebrow">MAKE IT YOURS</div>
+        <h2 id="background-title">Pick your arcade look.</h2>
+        <p class="survey-description">Choose a color and a background design. Your page updates as you pick.</p>
+        <form id="background-form">
+          <fieldset class="theme-question">
+            <legend>Background color</legend>
+            <div class="theme-options">
+              <label><input type="radio" name="background-color" value="violet" /><span class="theme-swatch swatch-violet"></span><span>Violet</span></label>
+              <label><input type="radio" name="background-color" value="ocean" /><span class="theme-swatch swatch-ocean"></span><span>Ocean</span></label>
+              <label><input type="radio" name="background-color" value="ember" /><span class="theme-swatch swatch-ember"></span><span>Ember</span></label>
+              <label><input type="radio" name="background-color" value="forest" /><span class="theme-swatch swatch-forest"></span><span>Forest</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="theme-question">
+            <legend>Background design</legend>
+            <div class="theme-options">
+              <label><input type="radio" name="background-design" value="stars" /><span class="theme-design-icon">✦</span><span>Starfield</span></label>
+              <label><input type="radio" name="background-design" value="grid" /><span class="theme-design-icon">▦</span><span>Neon grid</span></label>
+              <label><input type="radio" name="background-design" value="glow" /><span class="theme-design-icon">◉</span><span>Soft glow</span></label>
+            </div>
+          </fieldset>
+          <p class="survey-feedback" id="background-feedback" role="status" aria-live="polite"></p>
+          <div class="survey-actions">
+            <button class="button button-primary" type="submit">Use this look <span aria-hidden="true">→</span></button>
+            <button class="button button-quiet" id="skip-background-picker" type="button">Skip</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="survey-dialog avatar-dialog" id="avatar-creator" aria-labelledby="avatar-title">
+      <div class="dialog-top">
+        <div class="dialog-brand"><span class="brand-mark small">G</span> GRIFFIN'S OPEN ARCADE</div>
+        <button class="dialog-close" id="close-avatar" type="button" aria-label="Close avatar creator">×</button>
+      </div>
+      <div class="survey-content">
+        <div class="avatar-preview" id="avatar-preview" aria-live="polite">
+          <span id="avatar-preview-icon" aria-hidden="true">🧑‍🚀</span>
+        </div>
+        <div class="eyebrow">YOUR PLAYER, YOUR STYLE</div>
+        <h2 id="avatar-title">Create your game avatar</h2>
+        <p class="survey-description">Pick a character, choose a color, and give your player a name.</p>
+        <form id="avatar-form">
+          <label class="avatar-name-label" for="avatar-name">Player name</label>
+          <input class="avatar-name-input" id="avatar-name" name="name" type="text" maxlength="20" placeholder="Your name" autocomplete="nickname" required />
+          <fieldset class="avatar-section">
+            <legend>Choose your character</legend>
+            <div class="avatar-character-options">
+              <label><input type="radio" name="character" value="pilot" checked /><span class="avatar-character-icon">🧑‍🚀</span><span class="avatar-choice-name">Pilot</span></label>
+              <label><input type="radio" name="character" value="robot" /><span class="avatar-character-icon">🤖</span><span class="avatar-choice-name">Robot</span></label>
+              <label><input type="radio" name="character" value="cat" /><span class="avatar-character-icon">🐱</span><span class="avatar-choice-name">Cat</span></label>
+              <label><input type="radio" name="character" value="alien" /><span class="avatar-character-icon">👽</span><span class="avatar-choice-name">Alien</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="avatar-section avatar-color-section">
+            <legend>Choose your color</legend>
+            <div class="avatar-color-options">
+              <label><input type="radio" name="color" value="violet" checked /><span class="avatar-color-swatch color-violet"></span><span>Violet</span></label>
+              <label><input type="radio" name="color" value="mint" /><span class="avatar-color-swatch color-mint"></span><span>Mint</span></label>
+              <label><input type="radio" name="color" value="coral" /><span class="avatar-color-swatch color-coral"></span><span>Coral</span></label>
+              <label><input type="radio" name="color" value="gold" /><span class="avatar-color-swatch color-gold"></span><span>Gold</span></label>
+            </div>
+          </fieldset>
+          <p class="survey-feedback" id="avatar-feedback" role="status" aria-live="polite"></p>
+          <div class="survey-actions">
+            <button class="button button-primary" type="submit">Save avatar <span aria-hidden="true">→</span></button>
+            <button class="button button-quiet" id="skip-avatar" type="button">Maybe later</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="survey-dialog player-dialog" id="player-dialog" aria-labelledby="player-dialog-title">
+      <div class="dialog-top">
+        <div class="dialog-brand"><span class="brand-mark small">G</span> PLAYER HUB</div>
+        <button class="dialog-close" id="close-player-dialog" type="button" aria-label="Close player hub">×</button>
+      </div>
+      <div class="survey-content">
+        <section id="account-panel">
+          <div class="eyebrow">SAVE YOUR PROGRESS</div>
+          <h2 id="player-dialog-title">Your arcade account</h2>
+          <p class="survey-description">Sign in to earn levels and gems, save your avatar, unlock game slots, and trade with other players.</p>
+          <form id="account-form">
+            <label class="avatar-name-label" for="account-username">Username</label>
+            <input class="avatar-name-input" id="account-username" name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" autocomplete="username" required />
+            <label class="avatar-name-label account-password-label" for="account-password">Password</label>
+            <input class="avatar-name-input" id="account-password" name="password" type="password" minlength="10" maxlength="200" autocomplete="current-password" required />
+            <p class="survey-feedback" id="account-feedback" role="status" aria-live="polite"></p>
+            <div class="survey-actions">
+              <button class="button button-primary" id="account-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+              <button class="button button-quiet" id="account-mode-toggle" type="button">Create account</button>
+            </div>
+          </form>
+        </section>
+        <section id="player-dashboard" hidden>
+          <div class="player-summary">
+            <div><div class="eyebrow">WELCOME BACK</div><h2 id="player-name"></h2></div>
+            <button class="button button-quiet" id="account-logout" type="button">Sign out</button>
+          </div>
+          <div class="progression-card">
+            <div class="progression-stats"><strong id="player-level">Level 1</strong><span id="player-gems">0 gems</span></div>
+            <div class="xp-track"><span id="player-xp-fill"></span></div>
+            <p id="player-xp-label"></p>
+          </div>
+          <label class="privacy-setting"><input id="public-level-setting" type="checkbox" /> Show my level and avatar to other players</label>
+          <div class="player-section"><h3>Daily missions</h3><div id="mission-list" class="mission-list"></div></div>
+          <div class="player-section"><h3>Game unlocks</h3><p class="survey-description" id="unlock-summary"></p><div id="unlock-list" class="unlock-list"></div></div>
+          <div class="player-section"><h3>Gem shop</h3><div id="shop-list" class="player-item-list"></div></div>
+          <div class="player-section"><h3>Your collection</h3><div id="inventory-list" class="player-item-list"></div></div>
+          <div class="player-section"><h3>Trade avatars</h3><div id="player-list" class="player-list"></div></div>
+          <div class="player-section"><h3>Your trades</h3><div id="trade-list" class="player-list"></div></div>
+          <p class="survey-feedback" id="dashboard-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </dialog>
+  </body>
+</html>
