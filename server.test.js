@@ -60,6 +60,9 @@ test('missions award levels, gems, and game slots; shop, trades, and privacy wor
   assert.equal(first.payload.user.level, 1);
   assert.equal(first.payload.user.gems, 50);
   assert.equal(first.payload.gameSlots, 0);
+  assert.equal(first.payload.unlockedGames.length, 0);
+  assert.equal(first.payload.nextGame, null);
+  assert.ok(first.payload.shop.some((item) => item.id === 'avatar-ticket-attendant'));
 
   const { response: lockedResponse } = await request('/api/games', {
     method: 'POST',
@@ -79,7 +82,7 @@ test('missions award levels, gems, and game slots; shop, trades, and privacy wor
   assert.equal(completion.user.level, 2);
   assert.equal(completion.user.gems, 120);
   assert.equal(completion.gameSlots, 1);
-  assert.equal(completion.unlockedGames.length, 2);
+  assert.equal(completion.unlockedGames.length, 0);
   assert.equal(completion.completedMissions.length, 3);
 
   const { payload: repeatedRun } = await request('/api/game-runs', { method: 'POST', cookie: playerOneCookie });
@@ -105,8 +108,8 @@ test('missions award levels, gems, and game slots; shop, trades, and privacy wor
   assert.equal(levelThreeState.user.level, 3);
   assert.equal(levelThreeState.user.xp, 0);
   assert.equal(levelThreeState.gameSlots, 2);
-  assert.equal(levelThreeState.unlockedGames.length, 3);
-  assert.equal(levelThreeState.nextGame.unlockLevel, 4);
+  assert.equal(levelThreeState.unlockedGames.length, 0);
+  assert.equal(levelThreeState.nextGame, null);
   const { payload: secondGameState } = await request('/api/games', {
     method: 'POST',
     cookie: playerOneCookie,
@@ -121,37 +124,8 @@ test('missions award levels, gems, and game slots; shop, trades, and privacy wor
   });
   assert.equal(invalidUrlResponse.status, 400);
 
-  const { response: purchaseResponse, payload: purchased } = await request('/api/shop/avatar-fox/purchase', {
-    method: 'POST',
-    cookie: playerOneCookie,
-  });
-  assert.equal(purchaseResponse.status, 201);
-  const fox = purchased.inventory.find((item) => item.itemId === 'avatar-fox');
-  assert.ok(fox?.tradable);
-
   const second = await register('PilotTwo');
   playerTwoCookie = second.cookie;
-  auditDb.prepare('UPDATE users SET gems = 100 WHERE username = ?').run('PilotTwo');
-  const { payload: secondPurchase } = await request('/api/shop/avatar-bunny/purchase', {
-    method: 'POST',
-    cookie: playerTwoCookie,
-  });
-  const bunny = secondPurchase.inventory.find((item) => item.itemId === 'avatar-bunny');
-  assert.ok(bunny?.tradable);
-
-  const { response: tradeResponse, payload: trade } = await request('/api/trades', {
-    method: 'POST',
-    cookie: playerOneCookie,
-    body: { username: 'PilotTwo', offerInventoryId: fox.id, requestInventoryId: bunny.id },
-  });
-  assert.equal(tradeResponse.status, 201);
-  const { response: acceptResponse } = await request(`/api/trades/${trade.id}/accept`, {
-    method: 'POST',
-    cookie: playerTwoCookie,
-  });
-  assert.equal(acceptResponse.status, 200);
-  const { payload: firstAfterTrade } = await request('/api/me', { cookie: playerOneCookie });
-  assert.ok(firstAfterTrade.inventory.some((item) => item.itemId === 'avatar-bunny'));
 
   await request('/api/profile/privacy', {
     method: 'PATCH',
@@ -184,14 +158,46 @@ test('rejects cross-origin state changes and invalid credentials', async () => {
   assert.equal(loginPayload.error, 'Invalid username or password.');
 });
 
+test('black market rotates, sells purchases, and accepts inventory sales', async () => {
+  const player = await register('MarketPlayer');
+  auditDb.prepare('UPDATE users SET gems = 1000 WHERE username = ?').run('MarketPlayer');
+  const { payload: me } = await request('/api/me', { cookie: player.cookie });
+  assert.equal(me.blackMarket.items.length, 4);
+  assert.equal(me.blackMarket.intervalMs, 2 * 60 * 60 * 1000);
+  assert.equal(me.blackMarket.resetAt % (2 * 60 * 60 * 1000), 0);
+  assert.ok(me.blackMarket.items.some((item) => item.marketPrice >= 500 && item.marketPrice <= 700));
+
+  const item = me.blackMarket.items[0];
+  const { response: buyResponse, payload: bought } = await request(
+    `/api/black-market/${item.id}/buy`,
+    { method: 'POST', cookie: player.cookie },
+  );
+  assert.equal(buyResponse.status, 201);
+  const owned = bought.inventory.find((entry) => entry.itemId === item.id);
+  assert.ok(owned);
+
+  const { response: sellResponse, payload: sold } = await request(
+    `/api/inventory/${owned.id}/sell`,
+    { method: 'POST', cookie: player.cookie },
+  );
+  assert.equal(sellResponse.status, 200);
+  assert.equal(sold.inventory.some((entry) => entry.itemId === item.id), false);
+  assert.ok(sold.user.gems > 0);
+});
+
 test('serves the loading screen and its script', async () => {
   const page = await fetch(`${origin}/`);
   assert.equal(page.status, 200);
   const html = await page.text();
   assert.match(html, /id="loading-screen"/);
-  assert.match(html, /id="loading-music-toggle"/);
+  assert.match(html, /id="arrival-cutscene"/);
+  assert.match(html, /id="arcade-music-select"/);
+  assert.match(html, /id="market-cutscene"/);
+  assert.match(html, /Going to the ticket counter/);
+  assert.match(html, /id="open-black-market"/);
 
   const script = await fetch(`${origin}/app.js`);
   assert.equal(script.status, 200);
-  assert.match(await script.text(), /function finishLoading\(\)/);
+  const scriptText = await script.text();
+  assert.match(scriptText, /function finishLoading\(\)/);
 });

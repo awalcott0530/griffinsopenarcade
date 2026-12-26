@@ -12,52 +12,122 @@
     <link rel="stylesheet" href="styles.css" />
     <script src="app.js" defer></script>
   </head>
-  <body>
-    <div class="loading-screen space-loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Traveling to Griffin's Open Arcade">
-      <div class="orbit-nebula" aria-hidden="true"></div>
-      <div class="orbit-stars" aria-hidden="true"></div>
-      <div class="orbit-warp" aria-hidden="true"></div>
-      <div class="orbit-character" aria-hidden="true">
-        <svg viewBox="0 0 240 340" role="presentation">
-          <g class="character-doze">
-            <path d="M88 235 L83 295 Q82 307 92 309 L105 310 Q112 307 109 297 L116 250 L128 250 L135 297 Q133 307 143 309 L156 308 Q165 304 160 295 L151 232Z" fill="#34304f" stroke="#171725" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M86 292 Q96 297 110 294 L108 307 Q101 314 83 309 Q78 304 86 292 M136 294 Q149 297 161 291 L165 304 Q161 313 141 310 Q133 307 136 294" fill="#b9a8ec" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M82 143 Q66 148 63 171 L57 217 Q56 226 64 229 Q72 231 75 222 L88 185 L94 233 Q119 247 151 234 L151 186 L165 221 Q170 230 178 226 Q185 223 181 214 L168 166 Q164 149 146 144Z" fill="#70619b" stroke="#171725" stroke-width="5" stroke-linejoin="round"/>
-            <path d="M62 213 Q67 218 75 218 L72 231 Q68 238 61 235 Q55 232 57 225Z M168 214 Q176 214 181 210 L185 222 Q185 230 178 232 Q171 233 168 226Z" fill="#f3c1b5" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M103 230 L105 251 M138 233 L136 252" fill="none" stroke="#a99ada" stroke-width="4" stroke-linecap="round"/>
-            <path d="M94 174 Q117 185 147 172 L154 234 Q125 248 89 233Z" fill="#8979b4" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M108 184 L125 199 L139 183 M125 199 L125 231" fill="none" stroke="#b7f0db" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-            <path d="M115 121 L115 147 Q121 155 133 146 L134 119Z" fill="#f3c1b5" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M72 85 Q64 40 104 25 Q151 8 177 47 Q192 71 174 124 L164 148 L76 139Z" fill="#544776" stroke="#171725" stroke-width="5" stroke-linejoin="round"/>
-            <ellipse cx="124" cy="85" rx="43" ry="51" fill="#f3c1b5" stroke="#171725" stroke-width="4"/>
-            <path d="M82 89 Q71 48 104 34 Q143 19 166 48 Q175 60 171 78 Q159 70 150 56 Q133 76 95 73 L84 105Z" fill="#74639e" stroke="#171725" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M95 88 Q102 97 110 88 M136 88 Q144 97 151 87" fill="none" stroke="#493651" stroke-width="4" stroke-linecap="round"/>
-            <path d="M117 105 Q123 109 128 105" fill="none" stroke="#bd777e" stroke-width="3" stroke-linecap="round"/>
-            <path d="M90 105 Q98 111 105 107 M143 107 Q151 111 157 104" fill="none" stroke="#e79698" stroke-width="5" stroke-linecap="round" opacity=".8"/>
-            <path d="M84 67 Q68 53 73 35 Q89 45 94 57 M153 39 Q174 29 184 41 Q169 51 164 59" fill="#8b78b7" stroke="#544776" stroke-width="4" stroke-linejoin="round"/>
-            <path d="M68 79 Q61 102 73 130 M171 78 Q181 102 168 131" fill="none" stroke="#8b78b7" stroke-width="8" stroke-linecap="round"/>
-          </g>
-          <text x="177" y="46" fill="#c6b5ff" font-family="DM Mono, monospace" font-size="24" font-weight="700">Z</text>
-          <text x="195" y="69" fill="#a6f2d1" font-family="DM Mono, monospace" font-size="16">z</text>
-        </svg>
-      </div>
-      <div class="orbit-ship" aria-hidden="true">🚀</div>
-      <div class="orbit-title">
-        <span class="orbit-name">griffin<span>'s</span></span>
-        <span class="orbit-subtitle">OPEN ARCADE</span>
-        <span class="orbit-arrival">YOUR NEXT GAME IS JUST AROUND THE ORBIT</span>
+  <body class="arcade-loading">
+    <div class="loading-screen arcade-loading-screen" id="loading-screen" role="status" aria-live="polite" aria-label="Loading Griffin's Open Arcade">
+      <div class="arcade-loading-title">
+        <span>WELCOME TO</span>
+        <strong>GRIFFIN'S OPEN ARCADE</strong>
+        <small>ON THE WAY TO THE ARCADE</small>
       </div>
       <div class="orbit-loading">
-        <button class="orbit-music-toggle" id="loading-music-toggle" type="button" aria-label="Turn loading screen music on" aria-pressed="false">
-          <span aria-hidden="true">♫</span><span id="loading-music-label">Enable travel music</span>
-        </button>
-        <div class="loader-progress" id="orbit-progress" role="progressbar" aria-label="Traveling to Griffin's orbit" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="loader-progress" id="orbit-progress" role="progressbar" aria-label="Loading Griffin's Open Arcade" aria-valuemin="0" aria-valuenow="0">
           <span id="orbit-progress-fill"></span>
         </div>
         <div class="orbit-loading-label">
-          <span>TRAVELING TO GRIFFIN'S ORBIT</span>
-          <span id="orbit-remaining">18s</span>
+          <span id="cutscene-caption">GETTING READY TO GO</span>
+          <span id="orbit-remaining">13s</span>
         </div>
+      </div>
+      <div class="arrival-cutscene" aria-hidden="true">
+        <div class="arrival-sky" aria-hidden="true">
+          <span class="arrival-moon"></span>
+          <span class="arrival-star arrival-star-a">✦</span>
+          <span class="arrival-star arrival-star-b">✧</span>
+        </div>
+        <div class="arrival-road" aria-hidden="true">
+          <span class="road-line road-line-a"></span>
+          <span class="road-line road-line-b"></span>
+        </div>
+        <div class="arrival-traffic" aria-hidden="true">
+          <span class="traffic-car traffic-car-01"><i></i></span>
+          <span class="traffic-car traffic-car-02"><i></i></span>
+          <span class="traffic-car traffic-car-03"><i></i></span>
+          <span class="traffic-car traffic-car-04"><i></i></span>
+          <span class="traffic-car traffic-car-05"><i></i></span>
+          <span class="traffic-car traffic-car-06"><i></i></span>
+          <span class="traffic-car traffic-car-07"><i></i></span>
+          <span class="traffic-car traffic-car-08"><i></i></span>
+          <span class="traffic-car traffic-car-09"><i></i></span>
+          <span class="traffic-car traffic-car-10"><i></i></span>
+        </div>
+        <div class="arrival-character" aria-hidden="true">
+          <div class="arrival-character-hair-back"></div>
+          <div class="arrival-character-head">
+            <span class="arrival-character-eye arrival-character-eye-left"></span>
+            <span class="arrival-character-eye arrival-character-eye-right"></span>
+          </div>
+          <div class="arrival-character-hair-front"></div>
+          <div class="arrival-character-body"></div>
+        </div>
+        <div class="arrival-car" aria-hidden="true">
+          <div class="arrival-taxi-sign">TAXI</div>
+          <div class="arrival-car-window"></div>
+          <div class="arrival-car-body">
+            <span class="arrival-taxi-checker"></span>
+            <span class="arrival-car-door-line"></span>
+            <span class="arrival-headlight"></span>
+          </div>
+          <div class="arrival-wheel arrival-wheel-left"></div>
+          <div class="arrival-wheel arrival-wheel-right"></div>
+        </div>
+        <div class="arrival-building" aria-hidden="true">
+          <div class="arrival-roofline"></div>
+          <div class="arrival-building-sign"><span class="arrival-sign-bulbs">✦ ✦ ✦ ✦ ✦ ✦ ✦</span>GRIFFIN'S <strong>OPEN ARCADE</strong></div>
+          <div class="arrival-facade-trim"></div>
+          <div class="arrival-building-window arrival-window-left">
+            <span class="arrival-window-label">ARCADE GAMES</span>
+            <span class="arrival-machine arrival-machine-a"><i></i></span>
+            <span class="arrival-machine arrival-machine-b"><i></i></span>
+          </div>
+          <div class="arrival-building-window arrival-window-right">
+            <span class="arrival-window-label">OPEN PLAY</span>
+            <span class="arrival-machine arrival-machine-c"><i></i></span>
+            <span class="arrival-machine arrival-machine-d"><i></i></span>
+          </div>
+          <div class="arrival-lobby">
+            <span class="arrival-lobby-glow"></span>
+            <span class="arrival-lobby-cabinet cabinet-a"></span>
+            <span class="arrival-lobby-cabinet cabinet-b"></span>
+            <span class="arrival-lobby-cabinet cabinet-c"></span>
+          </div>
+          <div class="arrival-door arrival-door-left"></div>
+          <div class="arrival-door arrival-door-right"></div>
+          <div class="arrival-door-handle handle-left"></div>
+          <div class="arrival-door-handle handle-right"></div>
+          <div class="arrival-entry-mat">WELCOME · PLAY · REPEAT</div>
+          <div class="arrival-steps"><span></span><span></span><span></span></div>
+          <div class="arrival-facade-bulbs">●　●　●　●　●　●　●　●　●　●</div>
+          <span class="arrival-car-caption">ENTERING GRIFFIN'S ARCADE</span>
+        </div>
+      </div>
+    </div>
+    <div class="market-cutscene" id="market-cutscene" role="status" aria-live="assertive" aria-label="Going to the ticket counter" hidden>
+      <div class="market-cutscene-scene">
+        <div class="prize-wall" aria-hidden="true">
+          <span>PRIZES</span>
+          <div class="prize-shelf"><i>🧸</i><i>🏆</i><i>🎮</i></div>
+          <div class="prize-shelf"><i>🦊</i><i>🎟️</i><i>⭐</i></div>
+          <div class="prize-shelf"><i>🥷</i><i>🎁</i><i>🧙</i></div>
+        </div>
+        <div class="ticket-counter" aria-hidden="true">
+          <div class="counter-sign">TICKET COUNTER</div>
+          <div class="counter-top"></div>
+          <div class="counter-face"><span>1 TICKET</span><strong>◈</strong></div>
+        </div>
+        <div class="anime-counter-character" aria-hidden="true">
+          <div class="anime-hair anime-hair-back"></div>
+          <div class="anime-head">
+            <span class="anime-eye anime-eye-left"></span>
+            <span class="anime-eye anime-eye-right"></span>
+            <span class="anime-nose"></span>
+            <span class="anime-mouth"></span>
+          </div>
+          <div class="anime-hair anime-hair-front"><span></span><span></span><span></span></div>
+          <div class="anime-neck"></div>
+          <div class="anime-body"><span class="anime-collar"></span></div>
+        </div>
+        <div class="prize-speech" role="text">Is it prizes<br />IT might be prizes<br />ITS SO PRIZES</div>
+        <span class="market-cutscene-progress" aria-hidden="true"><span></span></span>
       </div>
     </div>
     <header class="site-header">
@@ -71,13 +141,19 @@
         <a class="nav-link" href="#about">About</a>
       </nav>
       <a class="header-cta" href="#games">Find a game <span aria-hidden="true">↗</span></a>
-      <button class="music-toggle" id="music-toggle" type="button" aria-label="Turn music on" aria-pressed="false">
-        <span class="music-note" aria-hidden="true">♫</span>
-        <span class="music-label" id="music-label">Music off</span>
+      <button class="black-market-header-button" id="open-black-market" type="button" aria-label="Open the ticket counter">
+        <span class="market-icon" aria-hidden="true">◈</span>
+        <span>Ticket Counter</span>
       </button>
-      <a class="music-track-link" href="https://create.roblox.com/store/asset/136962126052891" target="_blank" rel="noopener noreferrer" aria-label="Open Roblox audio asset 136962126052891">
-        <span class="track-desktop-label">Roblox track</span><span aria-hidden="true">↗</span>
-      </a>
+      <div class="arcade-music-picker">
+        <button class="arcade-music-toggle" id="arcade-music-toggle" type="button" aria-label="Play arcade music" aria-pressed="false">▶</button>
+        <label class="sr-only" for="arcade-music-select">Arcade music track</label>
+        <select id="arcade-music-select" aria-label="Arcade music track">
+          <option value="neon">Neon Circuit</option>
+          <option value="pixel">Pixel Rush</option>
+          <option value="cosmic">Cosmic Cruise</option>
+        </select>
+      </div>
       <button class="account-button" id="open-player-dialog" type="button"><span aria-hidden="true">◎</span> <span id="account-button-label">Player</span></button>
       <button class="avatar-profile" id="open-avatar-creator" type="button" aria-label="Create your game avatar">
         <span class="avatar-profile-icon" id="avatar-profile-icon" aria-hidden="true">✦</span>
@@ -88,53 +164,78 @@
     <main>
       <section class="hero" id="featured">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="pulse-dot"></span> YOUR NEXT FAVORITE GAME IS HERE</div>
-          <h1>Good games.<br /><span>Good times.</span></h1>
-          <p>A little arcade for your big-game energy. Find something new, jump in, and make yourself at home.</p>
+          <div class="eyebrow"><span class="pulse-dot"></span> THE ARCADE IS OPEN</div>
+            <h1>Arcady yeh :&lt;D</h1>
+            <p>Explore 20 arcade machines, chase high scores, and build a player look that is all your own.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#games">Explore games <span aria-hidden="true">↓</span></a>
-            <button class="button button-quiet" id="play-featured" type="button"><span class="play-icon" aria-hidden="true">▶</span> Play Neon Dash</button>
+            <a class="button button-primary" href="#games">Explore the arcade <span aria-hidden="true">↓</span></a>
           </div>
           <div class="hero-meta"><span>✦</span> Pick up and play <span class="meta-divider">/</span> No downloads needed</div>
         </div>
-        <div class="hero-art" aria-label="Illustration of a neon spaceship flying through space">
+        <div class="hero-art" aria-label="A colorful view of Griffin's arcade">
           <div class="orbit orbit-one"></div>
           <div class="orbit orbit-two"></div>
-          <div class="planet"></div>
+          <div class="arcade-poster" aria-hidden="true">
+            <div class="poster-marquee">GRIFFIN'S <strong>ARCADE</strong></div>
+            <div class="poster-screen">
+              <span class="poster-star poster-star-a">✦</span>
+              <span class="poster-star poster-star-b">✧</span>
+              <span class="poster-ship">➤</span>
+              <span class="poster-score">HIGH SCORE <strong>008250</strong></span>
+            </div>
+            <div class="poster-controls"><span></span><span></span></div>
+            <div class="poster-base"></div>
+          </div>
           <div class="hero-spark spark-one">✦</div>
           <div class="hero-spark spark-two">+</div>
           <div class="hero-spark spark-three">✧</div>
-          <div class="ship-wrap"><span class="ship-flame"></span><span class="ship">➤</span></div>
           <div class="art-caption"><span class="caption-line"></span><span>THE ARCADE IS OPEN</span></div>
-          <div class="art-label">01 / 08</div>
+          <div class="art-label">01 / 01</div>
         </div>
       </section>
 
       <section class="stats-bar" aria-label="Arcade highlights">
-        <div><span class="stat-number" id="games-total">08</span><span class="stat-label">GAMES TO EXPLORE</span></div>
+        <div><span class="stat-number" id="games-total">01</span><span class="stat-label">ARCADE EXPERIENCE</span></div>
         <div><span class="stat-number">∞</span><span class="stat-label">WAYS TO HAVE FUN</span></div>
         <div><span class="stat-number">0</span><span class="stat-label">DOWNLOADS REQUIRED</span></div>
         <div class="stats-note"><span class="pulse-dot"></span> PLAY A LITTLE. STAY A WHILE.</div>
+      </section>
+
+      <section class="passport-section" aria-labelledby="passport-title">
+        <div class="passport-intro">
+          <div class="eyebrow section-eyebrow">YOUR ARCADE PASSPORT</div>
+          <h2 id="passport-title">Every shift <span>counts.</span></h2>
+          <p>Keep a personal record and earn badges as you play. Your progress never expires, so come back whenever you like.</p>
+        </div>
+        <div class="passport-record" aria-live="polite">
+          <div class="passport-totals">
+            <div><strong id="passport-shifts">0</strong><span>SHIFTS COMPLETED</span></div>
+            <div><strong id="passport-customers">0</strong><span>CUSTOMERS SERVED</span></div>
+          </div>
+          <div class="passport-badges" aria-label="Shift badges">
+            <div class="passport-badge" data-passport-badge="1"><span aria-hidden="true">✦</span><strong>First shift</strong><small>Locked</small></div>
+            <div class="passport-badge" data-passport-badge="3"><span aria-hidden="true">✧</span><strong>Regular</strong><small>Locked</small></div>
+            <div class="passport-badge" data-passport-badge="7"><span aria-hidden="true">✪</span><strong>Arcade pro</strong><small>Locked</small></div>
+          </div>
+          <p class="passport-note" id="passport-next">Complete a shift to earn your first badge.</p>
+        </div>
       </section>
 
       <section class="games-section" id="games">
         <div class="section-heading">
           <div>
             <div class="eyebrow section-eyebrow">THE GOOD STUFF</div>
-            <h2>Find your <span>game.</span></h2>
+            <h2>Welcome to <span>the floor.</span></h2>
           </div>
           <label class="search-box">
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="game-search" type="search" placeholder="Search games..." autocomplete="off" aria-label="Search games" />
+            <input id="game-search" type="search" placeholder="Search arcade..." autocomplete="off" aria-label="Search arcade experiences" />
             <kbd>/</kbd>
           </label>
         </div>
         <div class="filter-row" role="group" aria-label="Filter games by category">
-          <button class="filter-chip selected" type="button" data-filter="All">All games <span id="all-games-count">08</span></button>
+          <button class="filter-chip selected" type="button" data-filter="All">All <span id="all-games-count">20</span></button>
           <button class="filter-chip" type="button" data-filter="Arcade">Arcade</button>
-          <button class="filter-chip" type="button" data-filter="Puzzle">Puzzle</button>
-          <button class="filter-chip" type="button" data-filter="Adventure">Adventure</button>
-          <button class="filter-chip" type="button" data-filter="Strategy">Strategy</button>
           <button class="filter-chip" type="button" data-filter="Community">Community</button>
         </div>
         <form class="add-game-form" id="add-game-form">
@@ -152,13 +253,13 @@
           <p class="form-feedback" id="form-feedback" role="status" aria-live="polite">Use an HTTPS game page. If it cannot be embedded, you can still open it in a new tab.</p>
         </form>
         <div class="games-grid" id="games-grid"></div>
-        <p class="empty-state" id="empty-state" hidden>No games found. Try another search or category.</p>
-        <div class="catalog-footer"><span>SHOWING <strong id="game-count">08</strong> GAMES</span><span>MORE GOOD STUFF, COMING SOON <span class="footer-star">✦</span></span></div>
+        <p class="empty-state" id="empty-state" hidden>No arcade experiences found. Try another search or category.</p>
+        <div class="catalog-footer"><span>SHOWING <strong id="game-count">20</strong> EXPERIENCES</span><span>20 MACHINES. NO SHIFT REQUIRED. <span class="footer-star">✦</span></span></div>
       </section>
 
       <section class="bottom-banner" id="about">
         <div class="banner-star" aria-hidden="true">✦</div>
-        <div><div class="eyebrow">A PLACE TO PLAY</div><h2>Press start on <span>something fun.</span></h2></div>
+        <div><div class="eyebrow" id="bottom-banner-eyebrow">A PLACE TO PLAY</div><h2 id="bottom-banner-title">Press start on <span>something fun.</span></h2></div>
         <a class="button button-primary" href="#games">Browse the arcade <span aria-hidden="true">↗</span></a>
       </section>
     </main>
@@ -176,21 +277,21 @@
       </div>
       <div class="dialog-content">
         <div class="eyebrow">FEATURED GAME <span class="pulse-dot"></span></div>
-        <h2 id="dialog-title">Neon Dash</h2>
-        <p class="dialog-help" id="dialog-help">Dodge the incoming asteroids and see how long you can last. Use <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> to move.</p>
+        <h2 id="dialog-title">Arcade machine</h2>
+        <p class="dialog-help" id="dialog-help">Press <kbd>Space</kbd>, <kbd>W</kbd>, or <kbd>↑</kbd> to jump over obstacles and build your score.</p>
         <div class="game-stage" id="game-stage">
-          <canvas id="game-canvas" width="720" height="360" aria-label="Neon Dash game area"></canvas>
+          <canvas id="game-canvas" width="720" height="360" aria-label="Playable arcade machine game"></canvas>
           <div class="game-overlay" id="game-overlay">
             <span class="overlay-icon">✦</span>
             <h3>Ready when you are.</h3>
-            <button class="button button-primary" id="start-game" type="button">Start game <span aria-hidden="true">→</span></button>
+            <button class="button button-primary" id="start-game" type="button">Open the shop <span aria-hidden="true">→</span></button>
           </div>
         </div>
         <div class="external-game-stage" id="external-game-stage" hidden>
-          <iframe id="external-game-frame" title="External web game" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen; gamepad" referrerpolicy="no-referrer" loading="eager"></iframe>
+          <iframe id="external-game-frame" title="External web game" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms" allow="fullscreen; gamepad" referrerpolicy="no-referrer" loading="eager"></iframe>
         </div>
         <a class="external-game-fallback" id="external-game-fallback" href="#" target="_blank" rel="noopener noreferrer" hidden>Having trouble loading? Open this game in a new tab ↗</a>
-        <div class="game-status"><span>TIME <strong id="game-score">00</strong></span><span id="game-message">DODGE. SURVIVE. REPEAT.</span></div>
+        <div class="game-status"><span>SCORE <strong id="game-score">READY</strong></span><span id="game-message">CHOOSE A MACHINE AND PRESS START.</span></div>
       </div>
     </dialog>
 
@@ -312,31 +413,97 @@
         <button class="dialog-close" id="close-avatar" type="button" aria-label="Close avatar creator">×</button>
       </div>
       <div class="survey-content">
-        <div class="avatar-preview" id="avatar-preview" aria-live="polite">
-          <span id="avatar-preview-icon" aria-hidden="true">🧑‍🚀</span>
+        <div class="avatar-preview anime-avatar-preview" id="avatar-preview" aria-live="polite">
+          <div class="anime-avatar" id="anime-avatar" aria-hidden="true">
+            <span class="anime-hair"></span>
+            <span class="anime-face">
+              <span class="anime-eye anime-eye-left"></span>
+              <span class="anime-eye anime-eye-right"></span>
+              <span class="anime-mouth"></span>
+            </span>
+            <span class="anime-ear anime-ear-left"></span>
+            <span class="anime-ear anime-ear-right"></span>
+            <span class="anime-neck"></span>
+            <span class="anime-outfit"><span class="anime-collar"></span></span>
+            <span class="anime-bottom"></span>
+            <span class="anime-arm anime-arm-left"></span>
+            <span class="anime-arm anime-arm-right"></span>
+            <span class="anime-leg anime-leg-left"></span>
+            <span class="anime-leg anime-leg-right"></span>
+            <span class="anime-shoe anime-shoe-left"></span>
+            <span class="anime-shoe anime-shoe-right"></span>
+          </div>
         </div>
         <div class="eyebrow">YOUR PLAYER, YOUR STYLE</div>
         <h2 id="avatar-title">Create your game avatar</h2>
-        <p class="survey-description">Pick a character, choose a color, and give your player a name.</p>
+        <p class="survey-description">Customize your anime player with a hairstyle, eyes, and outfit.</p>
         <form id="avatar-form">
           <label class="avatar-name-label" for="avatar-name">Player name</label>
           <input class="avatar-name-input" id="avatar-name" name="name" type="text" maxlength="20" placeholder="Your name" autocomplete="nickname" required />
           <fieldset class="avatar-section">
-            <legend>Choose your character</legend>
-            <div class="avatar-character-options">
-              <label><input type="radio" name="character" value="pilot" checked /><span class="avatar-character-icon">🧑‍🚀</span><span class="avatar-choice-name">Pilot</span></label>
-              <label><input type="radio" name="character" value="robot" /><span class="avatar-character-icon">🤖</span><span class="avatar-choice-name">Robot</span></label>
-              <label><input type="radio" name="character" value="cat" /><span class="avatar-character-icon">🐱</span><span class="avatar-choice-name">Cat</span></label>
-              <label><input type="radio" name="character" value="alien" /><span class="avatar-character-icon">👽</span><span class="avatar-choice-name">Alien</span></label>
+            <legend>Avatar style</legend>
+            <div class="avatar-character-options anime-options">
+              <label><input type="radio" name="gender" value="boy" checked /><span class="avatar-character-icon">♂</span><span class="avatar-choice-name">Boy</span></label>
+              <label><input type="radio" name="gender" value="girl" /><span class="avatar-character-icon">♀</span><span class="avatar-choice-name">Girl</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="avatar-section">
+            <legend>Hair style</legend>
+            <div class="avatar-character-options anime-options">
+              <label><input type="radio" name="hair" value="spiky" checked /><span class="avatar-character-icon">⚡</span><span class="avatar-choice-name">Spiky</span></label>
+              <label><input type="radio" name="hair" value="bob" /><span class="avatar-character-icon">◒</span><span class="avatar-choice-name">Bob</span></label>
+              <label><input type="radio" name="hair" value="twin" /><span class="avatar-character-icon">〃</span><span class="avatar-choice-name">Twin tails</span></label>
+              <label><input type="radio" name="hair" value="long" /><span class="avatar-character-icon">〰</span><span class="avatar-choice-name">Long</span></label>
             </div>
           </fieldset>
           <fieldset class="avatar-section avatar-color-section">
-            <legend>Choose your color</legend>
+            <legend>Hair & outfit color</legend>
             <div class="avatar-color-options">
               <label><input type="radio" name="color" value="violet" checked /><span class="avatar-color-swatch color-violet"></span><span>Violet</span></label>
               <label><input type="radio" name="color" value="mint" /><span class="avatar-color-swatch color-mint"></span><span>Mint</span></label>
               <label><input type="radio" name="color" value="coral" /><span class="avatar-color-swatch color-coral"></span><span>Coral</span></label>
               <label><input type="radio" name="color" value="gold" /><span class="avatar-color-swatch color-gold"></span><span>Gold</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="avatar-section">
+            <legend>Eye style</legend>
+            <div class="avatar-character-options anime-options">
+              <label><input type="radio" name="eyes" value="bright" checked /><span class="avatar-character-icon">✦</span><span class="avatar-choice-name">Bright</span></label>
+              <label><input type="radio" name="eyes" value="sharp" /><span class="avatar-character-icon">▲</span><span class="avatar-choice-name">Sharp</span></label>
+              <label><input type="radio" name="eyes" value="kind" /><span class="avatar-character-icon">◡</span><span class="avatar-choice-name">Kind</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="avatar-section">
+            <legend>Face</legend>
+            <div class="avatar-character-options anime-options">
+              <label><input type="radio" name="face" value="smile" checked /><span class="avatar-character-icon">⌣</span><span class="avatar-choice-name">Smile</span></label>
+              <label><input type="radio" name="face" value="cheerful" /><span class="avatar-character-icon">☻</span><span class="avatar-choice-name">Cheerful</span></label>
+              <label><input type="radio" name="face" value="cool" /><span class="avatar-character-icon">◇</span><span class="avatar-choice-name">Cool</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="avatar-section avatar-color-section">
+            <legend>Skin tone</legend>
+            <div class="avatar-color-options">
+              <label><input type="radio" name="skin" value="peach" checked /><span class="avatar-color-swatch color-peach"></span><span>Peach</span></label>
+              <label><input type="radio" name="skin" value="warm" /><span class="avatar-color-swatch color-warm"></span><span>Warm</span></label>
+              <label><input type="radio" name="skin" value="tan" /><span class="avatar-color-swatch color-tan"></span><span>Tan</span></label>
+              <label><input type="radio" name="skin" value="deep" /><span class="avatar-color-swatch color-deep"></span><span>Deep</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="avatar-section">
+            <legend>Outfit</legend>
+            <div class="avatar-character-options anime-options">
+              <label><input type="radio" name="outfit" value="hoodie" checked /><span class="avatar-character-icon">◆</span><span class="avatar-choice-name">Hoodie</span></label>
+              <label><input type="radio" name="outfit" value="jacket" /><span class="avatar-character-icon">▰</span><span class="avatar-choice-name">Jacket</span></label>
+              <label><input type="radio" name="outfit" value="hero" /><span class="avatar-character-icon">★</span><span class="avatar-choice-name">Hero suit</span></label>
+            </div>
+          </fieldset>
+          <fieldset class="avatar-section">
+            <legend>Bottoms</legend>
+            <div class="avatar-character-options anime-options">
+              <label><input type="radio" name="bottom" value="pants" checked /><span class="avatar-character-icon">▥</span><span class="avatar-choice-name">Pants</span></label>
+              <label><input type="radio" name="bottom" value="shorts" /><span class="avatar-character-icon">▧</span><span class="avatar-choice-name">Shorts</span></label>
+              <label><input type="radio" name="bottom" value="skirt" /><span class="avatar-character-icon">▽</span><span class="avatar-choice-name">Skirt</span></label>
             </div>
           </fieldset>
           <p class="survey-feedback" id="avatar-feedback" role="status" aria-live="polite"></p>
@@ -389,6 +556,29 @@
           <div class="player-section"><h3>Your trades</h3><div id="trade-list" class="player-list"></div></div>
           <p class="survey-feedback" id="dashboard-feedback" role="status" aria-live="polite"></p>
         </section>
+      </div>
+    </dialog>
+    <dialog class="survey-dialog ticket-counter-dialog" id="ticket-counter-dialog" aria-labelledby="ticket-counter-title">
+      <div class="dialog-top">
+        <div class="dialog-brand"><span class="brand-mark small">G</span> ARCADE COUNTER</div>
+        <button class="dialog-close" id="close-ticket-counter" type="button" aria-label="Close ticket counter">×</button>
+      </div>
+      <div class="ticket-counter-room">
+        <div class="ticket-counter-prize-wall" aria-hidden="true">
+          <span>TODAY'S PRIZES</span>
+          <div><i>🧸</i><i>🏆</i><i>🎮</i><i>⭐</i></div>
+          <div><i>🦊</i><i>🎟️</i><i>🥷</i><i>🎁</i></div>
+        </div>
+        <div class="ticket-counter-list-heading">
+          <div>
+            <div class="eyebrow">RARE FINDS</div>
+            <h2 id="ticket-counter-title">Ticket Counter</h2>
+          </div>
+          <span id="ticket-counter-countdown">Resets in: --:--:--</span>
+        </div>
+        <p class="survey-description">Rotating prizes reset every 2 hours.</p>
+        <div id="ticket-counter-list" class="player-item-list"></div>
+        <p class="survey-feedback" id="ticket-counter-feedback" role="status" aria-live="polite"></p>
       </div>
     </dialog>
   </body>

@@ -12,30 +12,46 @@ const SESSION_COOKIE = 'griffins_arcade_session';
 const SESSION_LIFETIME_MS = 30 * 24 * 60 * 60 * 1000;
 const XP_PER_LEVEL = 100;
 const LEVEL_GEMS = 20;
-const BUILTIN_GAMES = [
-  { id: 'neon-dash', title: 'Neon Dash', unlockLevel: 1 },
-  { id: 'tile-tumble', title: 'Tile Tumble', unlockLevel: 2 },
-  { id: 'pixel-quest', title: 'Pixel Quest', unlockLevel: 3 },
-  { id: 'star-hopper', title: 'Star Hopper', unlockLevel: 4 },
-  { id: 'dungeon-deli', title: 'Dungeon Deli', unlockLevel: 5 },
-  { id: 'memory-garden', title: 'Memory Garden', unlockLevel: 6 },
-  { id: 'tower-tinker', title: 'Tower Tinker', unlockLevel: 7 },
-  { id: 'orbit-oddity', title: 'Orbit Oddity', unlockLevel: 8 },
-];
+const BUILTIN_GAMES = [];
 const MISSIONS = [
-  { id: 'first-run', title: 'Finish a round', description: 'Complete one Neon Dash run today.', minSeconds: 0, xp: 20, gems: 10 },
-  { id: 'survive-15', title: 'Stay in the run', description: 'Survive for at least 15 seconds in one run.', minSeconds: 15, xp: 30, gems: 15 },
-  { id: 'survive-30', title: 'Asteroid ace', description: 'Survive for at least 30 seconds in one run.', minSeconds: 30, xp: 50, gems: 25 },
+  { id: 'first-run', title: 'Finish a run', description: 'Complete one arcade machine run.', minSeconds: 0, xp: 20, gems: 10 },
+  { id: 'survive-15', title: 'Stay on the floor', description: 'Play the arcade for at least 15 seconds.', minSeconds: 15, xp: 30, gems: 15 },
+  { id: 'survive-30', title: 'Arcade regular', description: 'Keep playing for at least 30 seconds.', minSeconds: 30, xp: 50, gems: 25 },
 ];
 const SHOP_ITEMS = [
   { id: 'bg-aurora', name: 'Aurora Drift', category: 'background', price: 40, rarity: 'rare', icon: '🌌', color: 'forest', design: 'glow', tradable: 0 },
   { id: 'bg-neon-grid', name: 'Neon Grid', category: 'background', price: 35, rarity: 'uncommon', icon: '▦', color: 'ocean', design: 'grid', tradable: 0 },
   { id: 'bg-sunset', name: 'Sunset Nebula', category: 'background', price: 50, rarity: 'rare', icon: '🌠', color: 'ember', design: 'glow', tradable: 0 },
-  { id: 'avatar-fox', name: 'Crystal Fox', category: 'avatar', price: 60, rarity: 'rare', icon: '🦊', color: 'violet', design: 'stars', tradable: 1 },
-  { id: 'avatar-bunny', name: 'Moon Bunny', category: 'avatar', price: 50, rarity: 'uncommon', icon: '🐰', color: 'ocean', design: 'stars', tradable: 1 },
-  { id: 'avatar-dragon', name: 'Comet Dragon', category: 'avatar', price: 100, rarity: 'epic', icon: '🐲', color: 'ember', design: 'glow', tradable: 1 },
+  { id: 'bg-midnight', name: 'Midnight Alley', category: 'background', price: 70, rarity: 'epic', icon: '🌃', color: 'violet', design: 'glow', tradable: 0 },
+  { id: 'bg-arcade-rain', name: 'Arcade Rain', category: 'background', price: 65, rarity: 'rare', icon: '🌧️', color: 'ocean', design: 'grid', tradable: 0 },
+  { id: 'avatar-neon-soul', name: 'Neon Soul', category: 'avatar', price: 75, rarity: 'epic', icon: '🖤', color: 'violet', design: 'stars', tradable: 0 },
+  { id: 'avatar-cyber-rose', name: 'Cyber Rose', category: 'avatar', price: 80, rarity: 'epic', icon: '🌹', color: 'coral', design: 'glow', tradable: 0 },
+  { id: 'bg-neon-heaven', name: 'Neon Heaven', category: 'background', price: 95, rarity: 'legendary', icon: '✨', color: 'violet', design: 'glow', tradable: 0 },
+  { id: 'bg-red-lights', name: 'Red Light District', category: 'background', price: 88, rarity: 'legendary', icon: '🚨', color: 'ember', design: 'grid', tradable: 0 },
+  { id: 'bg-phantom-city', name: 'Phantom City', category: 'background', price: 110, rarity: 'mythic', icon: '🌆', color: 'ocean', design: 'glow', tradable: 0 },
+  { id: 'bg-golden-void', name: 'Golden Void', category: 'background', price: 120, rarity: 'mythic', icon: '🟡', color: 'ember', design: 'stars', tradable: 0 },
+  { id: 'bg-ghost-grid', name: 'Ghost Grid', category: 'background', price: 92, rarity: 'legendary', icon: '👻', color: 'forest', design: 'grid', tradable: 0 },
+  { id: 'avatar-shadow-kitsune', name: 'Shadow Kitsune', category: 'avatar', price: 130, rarity: 'mythic', icon: '🦊', color: 'violet', design: 'stars', tradable: 0 },
+  { id: 'avatar-starlight-mage', name: 'Starlight Mage', category: 'avatar', price: 115, rarity: 'legendary', icon: '🧙', color: 'mint', design: 'glow', tradable: 0 },
+  { id: 'avatar-crimson-demon', name: 'Crimson Demon', category: 'avatar', price: 125, rarity: 'mythic', icon: '😈', color: 'ember', design: 'glow', tradable: 0 },
+  { id: 'avatar-celestial-idol', name: 'Celestial Idol', category: 'avatar', price: 105, rarity: 'legendary', icon: '🌟', color: 'gold', design: 'stars', tradable: 0 },
+  { id: 'avatar-void-ninja', name: 'Void Ninja', category: 'avatar', price: 100, rarity: 'legendary', icon: '🥷', color: 'ocean', design: 'glow', tradable: 0 },
+  { id: 'bg-blood-moon', name: 'Blood Moon District', category: 'background', price: 500, rarity: 'legendary', icon: '🌕', color: 'ember', design: 'glow', tradable: 0 },
+  { id: 'bg-crimson-nebula', name: 'Crimson Nebula', category: 'background', price: 560, rarity: 'mythic', icon: '🌌', color: 'ember', design: 'stars', tradable: 0 },
+  { id: 'bg-royal-arcade', name: 'Royal Arcade', category: 'background', price: 620, rarity: 'mythic', icon: '👑', color: 'violet', design: 'grid', tradable: 0 },
+  { id: 'avatar-oni-empress', name: 'Oni Empress', category: 'avatar', price: 660, rarity: 'mythic', icon: '👹', color: 'coral', design: 'glow', tradable: 0 },
+  { id: 'avatar-celestial-fox', name: 'Celestial Fox', category: 'avatar', price: 700, rarity: 'mythic', icon: '🦊', color: 'gold', design: 'stars', tradable: 0 },
+  { id: 'avatar-arcade-phantom', name: 'Arcade Phantom', category: 'avatar', price: 590, rarity: 'legendary', icon: '🎭', color: 'ocean', design: 'glow', tradable: 0 },
+  { id: 'avatar-ticket-attendant', name: 'Ticket Attendant', category: 'avatar', price: 95, rarity: 'epic', icon: '🎟️', color: 'violet', design: 'stars', tradable: 1 },
 ];
-const AVATAR_CHARACTERS = new Set(['pilot', 'robot', 'cat', 'alien']);
+const LEGACY_NIGHT_SHIFT_ITEM_IDS = [
+  'night-owl-patch',
+  'moonlit-floor',
+  'phantom-token',
+  'red-shift-neon',
+  'dawn-patrol-pin',
+];
+const AVATAR_CHARACTERS = new Set(['anime']);
 const AVATAR_COLORS = new Set(['violet', 'mint', 'coral', 'gold']);
 const STATIC_FILES = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
@@ -135,6 +151,16 @@ function createDatabase(filename = DATABASE_PATH) {
   for (const item of SHOP_ITEMS) {
     insertItem.run(item.id, item.name, item.category, item.price, item.rarity, item.icon, item.color, item.design, item.tradable);
   }
+  const placeholders = LEGACY_NIGHT_SHIFT_ITEM_IDS.map(() => '?').join(', ');
+  db.prepare(`
+    DELETE FROM trades
+    WHERE offer_inventory_id IN (SELECT id FROM inventory WHERE item_id IN (${placeholders}))
+       OR request_inventory_id IN (SELECT id FROM inventory WHERE item_id IN (${placeholders}))
+  `).run(...LEGACY_NIGHT_SHIFT_ITEM_IDS, ...LEGACY_NIGHT_SHIFT_ITEM_IDS);
+  db.prepare(`DELETE FROM inventory WHERE item_id IN (${placeholders})`)
+    .run(...LEGACY_NIGHT_SHIFT_ITEM_IDS);
+  db.prepare(`DELETE FROM shop_items WHERE id IN (${placeholders})`)
+    .run(...LEGACY_NIGHT_SHIFT_ITEM_IDS);
   return db;
 }
 
@@ -242,6 +268,66 @@ function getTodayMissions(db, userId) {
   return MISSIONS.map((mission) => ({ ...mission, completed: claims.has(mission.id) }));
 }
 
+const BLACK_MARKET_INTERVAL_MS = 2 * 60 * 60 * 1000;
+const BLACK_MARKET_IDS = [
+  'bg-midnight',
+  'bg-arcade-rain',
+  'bg-neon-heaven',
+  'bg-red-lights',
+  'bg-phantom-city',
+  'bg-golden-void',
+  'bg-ghost-grid',
+  'avatar-neon-soul',
+  'avatar-cyber-rose',
+  'avatar-shadow-kitsune',
+  'avatar-starlight-mage',
+  'avatar-crimson-demon',
+  'avatar-celestial-idol',
+  'avatar-void-ninja',
+  'bg-blood-moon',
+  'bg-crimson-nebula',
+  'bg-royal-arcade',
+  'avatar-oni-empress',
+  'avatar-celestial-fox',
+  'avatar-arcade-phantom',
+];
+const BLACK_MARKET_PREMIUM_IDS = new Set([
+  'bg-blood-moon',
+  'bg-crimson-nebula',
+  'bg-royal-arcade',
+  'avatar-oni-empress',
+  'avatar-celestial-fox',
+  'avatar-arcade-phantom',
+]);
+
+function getBlackMarket(db, inventory, now = Date.now()) {
+  const resetAt = (Math.floor(now / BLACK_MARKET_INTERVAL_MS) + 1) * BLACK_MARKET_INTERVAL_MS;
+  const cycle = Math.floor(now / BLACK_MARKET_INTERVAL_MS);
+  const rotatePool = (pool, offset) => {
+    const shift = offset % pool.length;
+    return [...pool.slice(shift), ...pool.slice(0, shift)];
+  };
+  const premiumIds = BLACK_MARKET_IDS.filter((id) => BLACK_MARKET_PREMIUM_IDS.has(id));
+  const regularIds = BLACK_MARKET_IDS.filter((id) => !BLACK_MARKET_PREMIUM_IDS.has(id));
+  const selectedIds = [
+    ...rotatePool(premiumIds, cycle).slice(0, 2),
+    ...rotatePool(regularIds, cycle).slice(0, 2),
+  ];
+  const items = selectedIds.map((id) => db.prepare('SELECT * FROM shop_items WHERE id = ?').get(id)).filter(Boolean);
+  return {
+    resetAt,
+    intervalMs: BLACK_MARKET_INTERVAL_MS,
+    items: items.map((item) => ({
+      ...item,
+      marketPrice: BLACK_MARKET_PREMIUM_IDS.has(item.id)
+        ? item.price
+        : Math.max(10, Math.floor(item.price * (0.75 + ((cycle + item.price) % 4) * 0.1))),
+      sellPrice: Math.max(5, Math.floor(item.price * 0.5)),
+      owned: inventory.some((entry) => entry.itemId === item.id),
+    })),
+  };
+}
+
 function getPlayerState(db, user) {
   const level = calculateLevel(user.xp_total);
   const inventory = getInventory(db, user.id);
@@ -249,7 +335,9 @@ function getPlayerState(db, user) {
   const activeBackground = inventory.find((item) => item.category === 'background' && item.equipped);
   const games = db.prepare('SELECT id, title, url FROM community_games WHERE user_id = ? ORDER BY created_at').all(user.id);
   const gameSlots = Math.max(0, level - 1);
-  const shop = db.prepare('SELECT * FROM shop_items ORDER BY category, price').all().map((item) => ({
+  const shop = db.prepare('SELECT * FROM shop_items ORDER BY category, price').all()
+    .filter((item) => !BLACK_MARKET_PREMIUM_IDS.has(item.id))
+    .map((item) => ({
     ...item,
     owned: inventory.some((entry) => entry.itemId === item.id),
   }));
@@ -271,6 +359,7 @@ function getPlayerState(db, user) {
     missions: getTodayMissions(db, user.id),
     inventory,
     shop,
+    blackMarket: getBlackMarket(db, inventory),
     games,
     gameSlots,
     gamesUsed: games.length,
@@ -476,6 +565,41 @@ async function handleApi(db, req, res, url) {
 
   if (method === 'GET' && pathname === '/api/shop') {
     sendJson(res, 200, getPlayerState(db, user).shop);
+    return;
+  }
+
+  const marketBuy = pathname.match(/^\/api\/black-market\/([a-z0-9-]+)\/buy$/);
+  if (method === 'POST' && marketBuy) {
+    const market = getBlackMarket(db, getInventory(db, user.id));
+    const item = market.items.find((candidate) => candidate.id === marketBuy[1]);
+    if (!item) fail(404, 'This item is no longer available at the ticket counter.');
+    if (item.owned) fail(409, 'You already own this item.');
+    const inventoryId = crypto.randomUUID();
+    transaction(db, () => {
+      const debit = db.prepare('UPDATE users SET gems = gems - ? WHERE id = ? AND gems >= ?')
+        .run(item.marketPrice, user.id, item.marketPrice);
+      if (!debit.changes) fail(400, 'You do not have enough gems for this item.');
+      db.prepare('INSERT INTO inventory (id, user_id, item_id, acquired_at) VALUES (?, ?, ?, ?)')
+        .run(inventoryId, user.id, item.id, Date.now());
+    });
+    sendJson(res, 201, getPlayerState(db, getUser(db, user.id)));
+    return;
+  }
+
+  const sellItem = pathname.match(/^\/api\/inventory\/([0-9a-f-]+)\/sell$/i);
+  if (method === 'POST' && sellItem) {
+    const owned = db.prepare(`
+      SELECT inventory.id, inventory.item_id, inventory.equipped, shop_items.price
+      FROM inventory JOIN shop_items ON shop_items.id = inventory.item_id
+      WHERE inventory.id = ? AND inventory.user_id = ?
+    `).get(sellItem[1], user.id);
+    if (!owned) fail(404, 'Inventory item not found.');
+    const sellPrice = Math.max(5, Math.floor(owned.price * 0.5));
+    transaction(db, () => {
+      db.prepare('UPDATE users SET gems = gems + ? WHERE id = ?').run(sellPrice, user.id);
+      db.prepare('DELETE FROM inventory WHERE id = ? AND user_id = ?').run(owned.id, user.id);
+    });
+    sendJson(res, 200, getPlayerState(db, getUser(db, user.id)));
     return;
   }
 
