@@ -58,6 +58,8 @@ const STATIC_FILES = new Map([
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
+  ['/arcade.jpg', ['arcade.jpg', 'image/jpeg']],
+  ['/loading.jpg', ['loading.jpg', 'image/jpeg']],
 ]);
 
 class ApiError extends Error {

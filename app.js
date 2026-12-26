@@ -95,12 +95,12 @@ function updateLoadingProgress() {
   orbitProgress.setAttribute('aria-valuenow', String(percentage));
   orbitRemaining.textContent = `${Math.ceil((loadingDuration - elapsed) / 1000)}s`;
   cutsceneCaption.textContent = elapsed < 2000
-    ? 'GETTING READY TO GO'
+    ? 'POWERING UP THE MACHINE'
     : elapsed < 5000
-      ? 'DRIVING TO GRIFFIN\'S'
+      ? 'LOADING THE ARCADE'
       : elapsed < 9500
-        ? 'PULLING UP TO THE ARCADE'
-        : 'HEADING INSIDE';
+        ? 'GETTING CLOSER'
+        : 'ENTERING THROUGH THE SCREEN';
   zoomSoundMoments.forEach((moment, index) => {
     if (elapsed >= moment && !playedZoomMoments.has(index)) {
       playedZoomMoments.add(index);

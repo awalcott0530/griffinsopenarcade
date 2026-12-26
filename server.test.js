@@ -54,6 +54,15 @@ async function register(username) {
   return { cookie: response.headers.get('set-cookie').split(';')[0], payload };
 }
 
+test('serves the arcade loading image', async () => {
+  for (const imagePath of ['/arcade.jpg', '/loading.jpg']) {
+    const response = await fetch(`${origin}${imagePath}`);
+    assert.equal(response.status, 200);
+    assert.equal(response.headers.get('content-type'), 'image/jpeg');
+    assert.ok((await response.arrayBuffer()).byteLength > 0);
+  }
+});
+
 test('missions award levels, gems, and game slots; shop, trades, and privacy work', async () => {
   const first = await register('PilotOne');
   playerOneCookie = first.cookie;
